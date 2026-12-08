@@ -3,6 +3,7 @@ java = "17" # must be an integer
 
 kotlin = "2.2.21"
 kotlin-scripting-jvm = "2.0.0"
+kotlinx-io = "0.8.0"
 kotlin-fabric = "1.13.7+kotlin.2.2.21"
 kotlin-forge = "4.12.0"
 
@@ -64,6 +65,7 @@ plantuml = "1.2025.10"
 asm = ["asm", "asm-analysis", "asm-commons", "asm-tree", "asm-util"]
 # must contain all transitive deps so they can be included in the production jar
 lsp4j = ["lsp4j", "lsp4j-debug", "lsp4j-jsonrpc", "lsp4j-jsonrpc-debug"]
+kotlinx-io = ["kotlinx-io-core-jvm", "kotlinx-io-bytestring-jvm"]
 ktor = ["ktor-network", "ktor-network-jvm", "ktor-utils-jvm", "ktor-io-jvm"]
 
 [libraries]
@@ -72,6 +74,9 @@ kotlin-fabric = { module="net.fabricmc:fabric-language-kotlin", version.ref="kot
 kotlin-forge  = { module="thedarkcolour:kotlinforforge", version.ref="kotlin-forge" }
 
 kotlin-scripting-jvm = { module="org.jetbrains.kotlin:kotlin-scripting-jvm", version.ref="kotlin-scripting-jvm" }
+
+kotlinx-io-core-jvm       = { module="org.jetbrains.kotlinx:kotlinx-io-core-jvm", version.ref="kotlinx-io" }
+kotlinx-io-bytestring-jvm = { module="org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm", version.ref="kotlinx-io" }
 
 minecraft = { module="com.mojang:minecraft", version.ref="minecraft" }
 parchment = { module="org.parchmentmc.data:parchment-1.20.1", version.ref="parchment" }

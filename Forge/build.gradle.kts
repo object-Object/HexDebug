@@ -1,4 +1,5 @@
 import hexdebug.utils.kotlinForgeRuntimeLibrary
+import hexdebug.utils.stripModuleInfo
 
 plugins {
     id("hexdebug.conventions.platform")
@@ -99,6 +100,12 @@ dependencies {
         kotlinForgeRuntimeLibrary(it)
     }
 
+    libs.bundles.kotlinx.io.also {
+        implementation(it)
+        include(it)
+        // FIXME: make this work in the dev environment
+    }
+
     modLocalRuntime(libs.devAuth.forge)
 
     modImplementation(libs.ioticblocks.forge)
@@ -110,4 +117,22 @@ dependencies {
 
     forgeRuntimeLibrary(project(":hexdebug-core-common", "namedElements")) { isTransitive = false }
     forgeRuntimeLibrary(project(":hexdebug-core-forge", "namedElements")) { isTransitive = false }
+}
+
+tasks {
+    processIncludeJars {
+        doLast {
+            // why do we do this?
+            // - Ktor requires kotlinx-io, which KFF does not provide
+            // - if kotlinx-io is naively JiJed, we get a JPMS dependency error on launch:
+            //   Module kotlin.stdlib not found, required by kotlinx.io.core
+            // - this is because the kotlinx-io jars include a module-info.class file declaring:
+            //   requires transitive kotlin.stdlib
+            // - for unclear reasons, the fact that KFF includes the kotlin stdlib does not fix this
+            // - as a workaround, we simply remove this entire file (and associated metadata) from the bundled jars
+            outputDirectory.get().asFile.listFiles().orEmpty()
+                .filter { it.name.startsWith("kotlinx-io-") }
+                .forEach(::stripModuleInfo)
+        }
+    }
 }
